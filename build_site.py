@@ -9,7 +9,7 @@ import argparse, csv, html, json, shutil, subprocess, zipfile
 from pathlib import Path
 import report_data as rd
 
-TEAM = ['Rupak Sharma (rsharma224)', 'Heet Joshi (hjoshi6)', 'Devansh Mittal (dmittal9)']
+TEAM = ['Rupak Sharma', 'Heet Joshi', 'Devansh Mittal']
 STYLE = """<style>
 :root{--bg:#fff;--fg:#1c2530;--mut:#5b6775;--line:#dde3ea;--acc:#b4531a;--card:#f6f8fa}
 @media(prefers-color-scheme:dark){:root{--bg:#12161b;--fg:#e6ebf0;--mut:#9aa7b4;--line:#2a323c;--acc:#f0a070;--card:#1a2027}}
@@ -49,7 +49,7 @@ def pairs(counts):
 
 def code_zip(path, root, results):
     """Source, tests, docs and the small result files. No dataset, weights or run folders."""
-    patterns = ['*.py', '*.sh', '*.txt', '*.yaml', '*.md', '.gitignore', 'tests/*.py', 'docs/*.md', 'evidence/pip_freeze.txt']
+    patterns = ['*.py', '*.sh', '*.txt', '*.yaml', '*.md', '.gitignore', 'tests/*.py', 'docs/*.md', 'docs/*.pdf', 'web/*', 'demo/README.md', 'demo/inputs/*', 'demo/backup/*', 'slides/*.pptx', 'evidence/pip_freeze.txt']
     entries = {str(p.relative_to(root)): p for pat in patterns for p in root.glob(pat)}
     entries.update({'results/' + str(p.relative_to(results)): p for p in results.rglob('*')
                     if p.is_file() and p.suffix in ('.json', '.csv', '.yaml', '.txt', '.png')})
@@ -58,7 +58,7 @@ def code_zip(path, root, results):
 
 def build(results, out, presentation_url=None):
     d = rd.load(results); out = Path(out); fig = out / 'figures'; fig.mkdir(parents=True, exist_ok=True)
-    runs, models, best, audit, notes = d['runs'], d['models'], d['best'], d['audit'], d['notes']
+    runs, models, best, audit, notes = d['runs'], d['models'], d['best'], d['audit'], d['notes'].get('site', d['notes'])
     if any(runs[m][s]['smoke_test'] for m in runs for s in ('val', 'test') if runs[m][s]):
         raise SystemExit('Results are from synthetic/smoke data; refusing to build the page.')
     for m, r in runs.items():
@@ -137,9 +137,8 @@ def build(results, out, presentation_url=None):
     add("""<h2>9. References and data</h2>
 <ul><li>Arya et al., “RDD2022: A multi-national image dataset for automatic road damage detection”, <a href="https://arxiv.org/abs/2209.08538">arXiv:2209.08538</a>. Road images shown here come from this dataset (<a href="https://github.com/sekilab/RoadDamageDetector">project page</a>); some contain third-party watermarks, which we left intact.</li>
 <li>Ultralytics YOLOv8: <a href="https://docs.ultralytics.com/modes/train/">train</a>, <a href="https://docs.ultralytics.com/modes/val/">validation</a>.</li></ul>""")
-    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Road Damage Detection – CS566</title>' + STYLE.replace('</style>', '.scroll{overflow-x:auto}.scroll table{display:table;min-width:100%}code{overflow-wrap:anywhere}</style>') +
-            '</head><body><main>' + '\n'.join(out_parts) + '</main></body></html>')
+    from web_page import enhance
+    page = enhance(out_parts, d, out, presentation_url)
     (out / 'index.html').write_text(page)
     code_zip(out / 'road_damage_code.zip', Path(__file__).resolve().parent, d['results'])
     return out / 'index.html'
