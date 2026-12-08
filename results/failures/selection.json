@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "image_id": "Norway_004127",
+      "kind": "miss",
+      "box": [
+        582.66,
+        1115.04,
+        606.57,
+        1123.81
+      ],
+      "class_id": 0,
+      "category": "tiny crack",
+      "note": "Very small labeled crack (about 24 by 9 px at original size, 0.003% of the image area); not detected."
+    },
+    {
+      "image_id": "Norway_004143",
+      "kind": "miss",
+      "box": [
+        1110.99,
+        1141.84,
+        1134.58,
+        1159.8
+      ],
+      "class_id": 0,
+      "category": "tiny crack",
+      "note": "Very small labeled crack in a wide-angle frame; not detected."
+    },
+    {
+      "image_id": "Japan_009243",
+      "kind": "miss",
+      "box": [
+        420.0,
+        537.0,
+        478.0,
+        596.0
+      ],
+      "class_id": 2,
+      "category": "dark image",
+      "note": "Labeled alligator crack in a very dark, noisy frame; not detected."
+    },
+    {
+      "image_id": "Japan_009255",
+      "kind": "miss",
+      "box": [
+        216.0,
+        445.0,
+        243.0,
+        493.0
+      ],
+      "class_id": 0,
+      "category": "dark image",
+      "note": "Labeled crack in a very dark frame; not detected."
+    },
+    {
+      "image_id": "India_002737",
+      "kind": "miss",
+      "box": [
+        407.0,
+        465.0,
+        496.0,
+        586.0
+      ],
+      "class_id": 0,
+      "category": "blurry frame",
+      "note": "Labeled crack-like dark patch in a blurry frame (judged by eye); not detected."
+    },
+    {
+      "image_id": "India_004290",
+      "kind": "miss",
+      "box": [
+        248.0,
+        566.0,
+        410.0,
+        642.0
+      ],
+      "class_id": 3,
+      "category": "pothole with dark water or wet material",
+      "note": "Labeled pothole whose interior looks dark and wet; not detected."
+    },
+    {
+      "image_id": "United_States_001120",
+      "kind": "false_positive",
+      "box": [
+        30.66,
+        535.82,
+        80.97,
+        616.3
+      ],
+      "class_id": 0,
+      "confidence": 0.65295,
+      "category": "shadowy frame",
+      "note": "Predicted crack with no label there, in a frame dominated by shadows. Faint pavement lines are visible, so this may be an unlabeled crack rather than a pure shadow error."
+    },
+    {
+      "image_id": "United_States_002623",
+      "kind": "false_positive",
+      "box": [
+        112.71,
+        541.4,
+        148.0,
+        617.84
+      ],
+      "class_id": 0,
+      "confidence": 0.61906,
+      "category": "shadowy frame",
+      "note": "Predicted crack with no label there, in a frame dominated by shadows. Faint pavement lines are visible, so this may be an unlabeled crack rather than a pure shadow error."
+    }
+  ]
+}

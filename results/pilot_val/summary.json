@@ -1,0 +1,264 @@
+{
+  "smoke_test": false,
+  "split": "val",
+  "images": 150,
+  "gt_boxes": 153,
+  "fixed_threshold": {
+    "confidence_threshold": 0.25,
+    "matching_iou": 0.5,
+    "micro": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 150,
+      "precision": 0.6,
+      "recall": 0.0196078431372549,
+      "f1": 0.0379746835443038
+    },
+    "per_class": [
+      {
+        "class": "D00",
+        "tp": 3,
+        "fp": 2,
+        "fn": 69,
+        "precision": 0.6,
+        "recall": 0.041666666666666664,
+        "f1": 0.07792207792207792
+      },
+      {
+        "class": "D10",
+        "tp": 0,
+        "fp": 0,
+        "fn": 23,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "D20",
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class": "D40",
+        "tp": 0,
+        "fp": 0,
+        "fn": 34,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "note": "Fixed-threshold counts; not AP or mAP."
+  },
+  "confidence_sweep": [
+    {
+      "confidence": 0.05,
+      "tp": 19,
+      "fp": 78,
+      "fn": 134,
+      "precision": 0.1958762886597938,
+      "recall": 0.12418300653594772,
+      "f1": 0.152
+    },
+    {
+      "confidence": 0.1,
+      "tp": 8,
+      "fp": 25,
+      "fn": 145,
+      "precision": 0.24242424242424243,
+      "recall": 0.05228758169934641,
+      "f1": 0.08602150537634409
+    },
+    {
+      "confidence": 0.15,
+      "tp": 3,
+      "fp": 8,
+      "fn": 150,
+      "precision": 0.2727272727272727,
+      "recall": 0.0196078431372549,
+      "f1": 0.036585365853658534
+    },
+    {
+      "confidence": 0.2,
+      "tp": 3,
+      "fp": 6,
+      "fn": 150,
+      "precision": 0.3333333333333333,
+      "recall": 0.0196078431372549,
+      "f1": 0.037037037037037035
+    },
+    {
+      "confidence": 0.25,
+      "tp": 3,
+      "fp": 2,
+      "fn": 150,
+      "precision": 0.6,
+      "recall": 0.0196078431372549,
+      "f1": 0.0379746835443038
+    },
+    {
+      "confidence": 0.3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 151,
+      "precision": 0.6666666666666666,
+      "recall": 0.013071895424836602,
+      "f1": 0.02564102564102564
+    },
+    {
+      "confidence": 0.4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 152,
+      "precision": 1.0,
+      "recall": 0.006535947712418301,
+      "f1": 0.012987012987012988
+    },
+    {
+      "confidence": 0.5,
+      "tp": 0,
+      "fp": 0,
+      "fn": 153,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "confidence": 0.6,
+      "tp": 0,
+      "fp": 0,
+      "fn": 153,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "confidence": 0.7,
+      "tp": 0,
+      "fp": 0,
+      "fn": 153,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  ],
+  "false_positive_causes": {
+    "localization": 2
+  },
+  "confusion_rows_gt_cols_pred_then_missed": {
+    "classes": [
+      "D00",
+      "D10",
+      "D20",
+      "D40",
+      "missed"
+    ],
+    "matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        69
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        23
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        24
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        34
+      ]
+    ]
+  },
+  "recall_by_size": {
+    "small": {
+      "recall": 0.0,
+      "gt": 53
+    },
+    "medium": {
+      "recall": 0.0,
+      "gt": 47
+    },
+    "large": {
+      "recall": 0.05660377358490566,
+      "gt": 53
+    }
+  },
+  "severity_exploratory": {
+    "high": 3,
+    "moderate": 2
+  },
+  "data_audit": {
+    "synthetic": false,
+    "seed": 42,
+    "coordinate_origin": "zero",
+    "clip_tolerance_px": 2.0,
+    "input_images": 1000,
+    "accepted_images": 1000,
+    "rejected_images": [],
+    "split_counts": {
+      "train": 700,
+      "val": 150,
+      "test": 150
+    },
+    "class_counts": {
+      "D00": 661,
+      "D10": 295,
+      "D20": 207,
+      "D40": 164
+    },
+    "ignored_labels": {
+      "D44": 116,
+      "D50": 71,
+      "D43": 13,
+      "D01": 2,
+      "D11": 1
+    },
+    "empty_splits": []
+  },
+  "ultralytics": {
+    "split": "val",
+    "smoke": false,
+    "precision": 0.5601720387000805,
+    "recall": 0.06597222222222222,
+    "map50": 0.06114868197849396,
+    "map50_95": 0.0253553146464918,
+    "per_class": {
+      "longitudinal_crack": {
+        "map50": 0.14903534164418852,
+        "map50_95": 0.04791195562258021
+      },
+      "transverse_crack": {
+        "map50": 0.0038708836143255968,
+        "map50_95": 0.0006757938026267001
+      },
+      "alligator_crack": {
+        "map50": 0.08261684018639275,
+        "map50_95": 0.0499230979198369
+      },
+      "pothole": {
+        "map50": 0.00907166246906898,
+        "map50_95": 0.002910411240923399
+      }
+    },
+    "note": "Ultralytics validation metrics (conf=0.001); separate from the fixed-threshold pipeline.py evaluator."
+  }
+}

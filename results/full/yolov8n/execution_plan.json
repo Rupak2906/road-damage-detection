@@ -1,0 +1,21 @@
+{
+  "mode": "predict",
+  "weights": "./experiment/full/yolov8n/train/weights/best.pt",
+  "data": "./experiment/full/prepared/data.yaml",
+  "device": "mps",
+  "split": "test",
+  "config": {
+    "epochs": 30,
+    "imgsz": 640,
+    "batch": 8,
+    "seed": 42,
+    "deterministic": true,
+    "workers": 0,
+    "patience": 10
+  },
+  "dry_run": false,
+  "smoke": false,
+  "python": "3.12.5",
+  "ultralytics": "8.4.224",
+  "torch": "2.15.0"
+}

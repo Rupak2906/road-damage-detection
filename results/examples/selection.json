@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "image_id": "United_States_002570",
+      "kind": "correct_detection",
+      "box": [
+        353.0,
+        414.1,
+        552.49,
+        637.61
+      ],
+      "class_id": 0,
+      "confidence": 0.96103,
+      "category": "most confident",
+      "note": "Selected by rule: highest-confidence prediction in the test split that matches a labeled box of the same class at IoU 0.5."
+    },
+    {
+      "image_id": "United_States_003081",
+      "kind": "correct_detection",
+      "box": [
+        57.23,
+        479.99,
+        423.15,
+        637.3
+      ],
+      "class_id": 1,
+      "confidence": 0.905,
+      "category": "most confident",
+      "note": "Selected by rule: highest-confidence prediction in the test split that matches a labeled box of the same class at IoU 0.5."
+    },
+    {
+      "image_id": "United_States_004294",
+      "kind": "correct_detection",
+      "box": [
+        1.71,
+        376.48,
+        531.64,
+        639.45
+      ],
+      "class_id": 2,
+      "confidence": 0.89309,
+      "category": "most confident",
+      "note": "Selected by rule: highest-confidence prediction in the test split that matches a labeled box of the same class at IoU 0.5."
+    },
+    {
+      "image_id": "Japan_007129",
+      "kind": "correct_detection",
+      "box": [
+        177.15,
+        542.64,
+        237.1,
+        581.75
+      ],
+      "class_id": 3,
+      "confidence": 0.8384,
+      "category": "most confident",
+      "note": "Selected by rule: highest-confidence prediction in the test split that matches a labeled box of the same class at IoU 0.5."
+    }
+  ]
+}

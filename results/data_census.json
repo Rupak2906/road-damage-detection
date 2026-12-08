@@ -1,0 +1,203 @@
+{
+  "countries": {
+    "Japan": {
+      "images": 10506,
+      "images_without_target_box": 2606,
+      "target_boxes": 16470,
+      "labels": {
+        "D20": 6199,
+        "D00": 4049,
+        "D44": 3995,
+        "D10": 3979,
+        "D50": 3553,
+        "D40": 2243,
+        "D43": 736
+      },
+      "origin_report": {
+        "boxes_checked": 24754,
+        "min_is_0": 30,
+        "min_is_1": 1286,
+        "max_is_size": 4800,
+        "max_exceeds": 0
+      },
+      "target_box_min_coordinate_counts_at_0_1_2": {
+        "0": 17,
+        "1": 636,
+        "2": 99
+      },
+      "boxes_beyond_image": 0,
+      "degenerate_boxes": 1,
+      "common_image_sizes": {
+        "600x600": 10187,
+        "1024x1024": 147,
+        "540x540": 124,
+        "1080x1080": 48
+      },
+      "median_box_short_side_px_at_640": 57.6,
+      "pct_boxes_short_side_under_8px_at_640": 0.1,
+      "box_area_bins": {
+        "large": 6345,
+        "medium": 7085,
+        "small": 3039
+      }
+    },
+    "India": {
+      "images": 7706,
+      "images_without_target_box": 4483,
+      "target_boxes": 6831,
+      "labels": {
+        "D40": 3187,
+        "D20": 2021,
+        "D00": 1555,
+        "D44": 1062,
+        "D01": 179,
+        "D10": 68,
+        "D43": 57,
+        "D11": 45,
+        "D50": 28,
+        "D0w0": 1
+      },
+      "origin_report": {
+        "boxes_checked": 8203,
+        "min_is_0": 4,
+        "min_is_1": 400,
+        "max_is_size": 677,
+        "max_exceeds": 0
+      },
+      "target_box_min_coordinate_counts_at_0_1_2": {
+        "0": 2,
+        "1": 349,
+        "2": 32
+      },
+      "boxes_beyond_image": 0,
+      "degenerate_boxes": 0,
+      "common_image_sizes": {
+        "720x720": 7706
+      },
+      "median_box_short_side_px_at_640": 70.2,
+      "pct_boxes_short_side_under_8px_at_640": 0.0,
+      "box_area_bins": {
+        "large": 2867,
+        "medium": 2717,
+        "small": 1247
+      }
+    },
+    "Czech": {
+      "images": 2829,
+      "images_without_target_box": 1757,
+      "target_boxes": 1745,
+      "labels": {
+        "D00": 988,
+        "D10": 399,
+        "D40": 197,
+        "D20": 161
+      },
+      "origin_report": {
+        "boxes_checked": 1745,
+        "min_is_0": 2,
+        "min_is_1": 74,
+        "max_is_size": 3,
+        "max_exceeds": 0
+      },
+      "target_box_min_coordinate_counts_at_0_1_2": {
+        "0": 2,
+        "1": 74,
+        "2": 11
+      },
+      "boxes_beyond_image": 0,
+      "degenerate_boxes": 0,
+      "common_image_sizes": {
+        "600x600": 2829
+      },
+      "median_box_short_side_px_at_640": 44.8,
+      "pct_boxes_short_side_under_8px_at_640": 0.0,
+      "box_area_bins": {
+        "small": 315,
+        "medium": 1215,
+        "large": 215
+      }
+    },
+    "Norway": {
+      "images": 8161,
+      "images_without_target_box": 5247,
+      "target_boxes": 11229,
+      "labels": {
+        "D00": 8570,
+        "D10": 1730,
+        "D20": 468,
+        "D40": 461
+      },
+      "origin_report": {
+        "boxes_checked": 11229,
+        "min_is_0": 221,
+        "min_is_1": 3,
+        "max_is_size": 245,
+        "max_exceeds": 0
+      },
+      "target_box_min_coordinate_counts_at_0_1_2": {
+        "0": 221,
+        "1": 3,
+        "2": 5
+      },
+      "boxes_beyond_image": 0,
+      "degenerate_boxes": 0,
+      "common_image_sizes": {
+        "4040x2035": 4342,
+        "3643x2041": 2896,
+        "3650x2044": 923
+      },
+      "median_box_short_side_px_at_640": 15.8,
+      "pct_boxes_short_side_under_8px_at_640": 23.5,
+      "box_area_bins": {
+        "small": 7177,
+        "large": 791,
+        "medium": 3261
+      }
+    },
+    "United_States": {
+      "images": 4805,
+      "images_without_target_box": 0,
+      "target_boxes": 11014,
+      "labels": {
+        "D00": 6750,
+        "D10": 3295,
+        "D20": 834,
+        "D40": 135
+      },
+      "origin_report": {
+        "boxes_checked": 11014,
+        "min_is_0": 244,
+        "min_is_1": 772,
+        "max_is_size": 1327,
+        "max_exceeds": 0
+      },
+      "target_box_min_coordinate_counts_at_0_1_2": {
+        "0": 244,
+        "1": 772,
+        "2": 65
+      },
+      "boxes_beyond_image": 0,
+      "degenerate_boxes": 0,
+      "common_image_sizes": {
+        "640x640": 4805
+      },
+      "median_box_short_side_px_at_640": 52.0,
+      "pct_boxes_short_side_under_8px_at_640": 0.0,
+      "box_area_bins": {
+        "medium": 5844,
+        "large": 3574,
+        "small": 1596
+      }
+    }
+  },
+  "duplicate_image_groups": [
+    [
+      "United_States_001623.jpg",
+      "United_States_003917.jpg"
+    ]
+  ],
+  "exif_orientation_not_1": {
+    "India_000430.jpg": 8,
+    "India_004810.jpg": 6
+  }
+}

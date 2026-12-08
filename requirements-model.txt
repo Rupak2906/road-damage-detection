@@ -1,0 +1,5 @@
+-r requirements.txt
+ultralytics>=8.3,<9
+Pillow>=10
+PyYAML>=6
+matplotlib>=3.7

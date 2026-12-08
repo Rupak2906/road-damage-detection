@@ -1,0 +1,34 @@
+{
+  "origin_report": {
+    "boxes_checked": 15624,
+    "min_is_0": 169,
+    "min_is_1": 707,
+    "max_is_size": 1737,
+    "max_exceeds": 0
+  }
+}
+{
+  "per_country": {
+    "Czech": {
+      "available": 2829,
+      "selected": 2804
+    },
+    "India": {
+      "available": 7706,
+      "selected": 2806
+    },
+    "Japan": {
+      "available": 10506,
+      "selected": 2800
+    },
+    "Norway": {
+      "available": 8161,
+      "selected": 2811
+    },
+    "United_States": {
+      "available": 4805,
+      "selected": 2805
+    }
+  },
+  "rows": 14026
+}

@@ -1,0 +1,20 @@
+{
+  "exploratory": true,
+  "validated_against_labels": false,
+  "fit_split": "val",
+  "confidence": 0.25,
+  "detections_used": 1884,
+  "thresholds_area_ratio": {
+    "medium_from": 0.011302331111111109,
+    "high_from": 0.03908092675781249
+  },
+  "raised_one_level": [
+    "D20",
+    "D40"
+  ],
+  "val_level_counts": {
+    "low": 499,
+    "medium": 663,
+    "high": 722
+  }
+}

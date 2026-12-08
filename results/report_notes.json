@@ -1,0 +1,123 @@
+{
+  "site": {
+    "summary": [
+      "yolov8s scored higher than yolov8n on validation, so it is the selected model. On the held-out test split (one training run, one seed) it reached mAP@0.5 of 0.435 and mAP@0.5:0.95 of 0.213.",
+      "At confidence 0.25 it found 1309 of 2989 labeled test boxes (recall 0.44, precision 0.62). More than half of the labeled damage was missed.",
+      "Small defects, potholes and images from Norway were the hardest. Turning data augmentation off made yolov8n clearly worse on validation.",
+      "Severity levels and video tracking are course-demo heuristics. We have no severity labels and no tracking ground truth, so we make no accuracy claim for them."
+    ],
+    "overall": [
+      "yolov8s has the higher mAP@0.5:0.95 on validation (0.194 against 0.182) and on test (0.213 against 0.197). Each model was trained once, so we cannot say whether the gap is larger than the difference between two training seeds.",
+      "Both models reached their best validation score at epoch 30, the last one allowed, and validation mAP was still rising. The 30-epoch limit probably held both back; we did not test longer training.",
+      "Test scores are higher than validation scores for both models. The test split has 550 United States images against 279 in validation, and the United States is the easiest country for both models (see the country table), so part of this gap comes from the country mix rather than a better model."
+    ],
+    "per_class": [
+      "Potholes (D40) are the weakest class for both models: yolov8s has test mAP@0.5:0.95 of 0.108, against 0.27, 0.214 and 0.259 for the three crack classes, and pothole recall at confidence 0.25 is 0.23.",
+      "Few boxes are given the wrong class; most errors are missed boxes or boxes in the wrong place (see the error causes below)."
+    ],
+    "augmentation": [
+      "With augmentation off, yolov8n scored 0.119 mAP@0.5:0.95 on validation, against 0.182 with the default augmentation. Recall at confidence 0.25 fell from 0.340 to 0.267.",
+      "The augmentation-off run overfit: its training box loss fell to 1.001 while its validation box loss rose to 2.451, and early stopping ended it at epoch 20 with its best epoch at 10. The two runs therefore also differ in how many epochs they ran, so this is not a controlled test of augmentation alone. Single run each."
+    ],
+    "size": [
+      "Recall rises with box size for both models. For yolov8s it is 0.22 for small boxes, 0.48 for medium and 0.60 for large.",
+      "Our size bins are by box area relative to the image, so they mix real defect size with camera distance and image resolution."
+    ],
+    "country": [
+      "Recall differs a lot by country: 0.67 for the United States and 0.19 for Norway.",
+      "Norway images have many very small boxes in our census (about 23.5% of Norway boxes have a short side under 8 pixels at 640 px, against at most 0.1% elsewhere), which is consistent with its low recall, but we did not run an experiment to confirm that this is the cause."
+    ],
+    "errors": [
+      "At confidence 0.25, yolov8s produced 378 false positives with no overlapping label (background), 377 with a box that overlaps a label of the right class but at too low an IoU (localization), 53 of the wrong class and 10 duplicates.",
+      "Some background false positives may be real cracks that were not labeled; we looked at a few and saw faint pavement lines, but we did not audit the labels."
+    ],
+    "discussion": [
+      "What worked: fine-tuning a pretrained detector with default augmentation gave a usable first detector, and the larger model was better on both splits.",
+      "What did not: most labeled damage is still missed at the operating point we chose, and our results are one run per configuration.",
+      "Likely next steps, none of them tested: train for more than 30 epochs, evaluate with several seeds, use a higher input resolution for tiny cracks, and audit the labels behind the false positives."
+    ]
+  },
+  "slides": {
+    "results": [
+      "yolov8s wins on validation (mAP@0.5:0.95 0.194 vs 0.182)",
+      "Potholes are hardest; augmentation off hurt (0.119 on validation)"
+    ],
+    "errors": [
+      "Size: 0.22 small \u00b7 0.48 medium \u00b7 0.60 large",
+      "Norway 0.19 \u00b7 United States 0.67"
+    ],
+    "demo": [
+      "Upload a road image, get boxes, types and confidence",
+      "Runs locally with the yolov8s model",
+      "Severity = rule on box size and class"
+    ],
+    "limitations": [
+      "One run per model, still improving at epoch 30",
+      "Own test split, not the official one",
+      "Split proxy may leak similar frames",
+      "Misses more than half the damage at 0.25"
+    ],
+    "takeaways": [
+      "Fine-tuned YOLOv8 works but recall is limited",
+      "Small, dark and low-contrast damage is hardest",
+      "Next: longer training, more seeds, label audit"
+    ],
+    "tagline": "Teaching a camera to spot cracks and potholes in everyday road photos",
+    "problem_statement": "Given an ordinary road photo, find every damaged area and name its type.",
+    "problem": [
+      "Road inspection is still mostly manual, slow and costly",
+      "Damage is often small, faint and varies across countries",
+      "Data: RDD2022 road images from Japan, India, Czech Republic, Norway and United States"
+    ],
+    "solution": [
+      "Collect|14,025 labeled RDD2022 images from five countries",
+      "Clean and split|VOC to YOLO labels, SHA-256 duplicate check, split by 25-file blocks",
+      "Fine-tune|COCO-pretrained YOLOv8n and YOLOv8s, up to 30 epochs, seed 42",
+      "Evaluate|Choose on validation; mAP plus recall by class, size and country",
+      "Demo app|Upload a photo, see boxes, type, confidence"
+    ],
+    "solution_note": [
+      "Train 9,810 \u00b7 validation 2,104 \u00b7 test 2,111 images (test held out, not the official challenge set)"
+    ]
+  },
+  "script": {
+    "1": [
+      "Hi everyone, I'm Rupak, presenting with Heet and Devansh.",
+      "Our project teaches a camera to spot cracks and potholes in ordinary road photos, using a detector called YOLOv8. On the right is our model's output on a test image."
+    ],
+    "2": [
+      "Road inspection is still mostly done by hand, which is slow and expensive.",
+      "Our task: given an ordinary road photo, find every damaged area and name its type: longitudinal, transverse or alligator cracks, or potholes. Potholes are the rarest in our data.",
+      "It is hard because damage is often small and faint, and roads look different in every country. We use RDD2022 images from five countries."
+    ],
+    "3": [
+      "Our solution has five steps.",
+      "We collected 14,025 labeled images, removed exact duplicates with SHA-256, and split them by blocks of 25 consecutive files. The dataset has no sequence IDs, so that is only a proxy.",
+      "We fine-tuned two pretrained YOLOv8 models, nano and small, for up to 30 epochs, chose the better one on validation only, and scored each on our test images once. Those are held out from the labeled data, not the official challenge test set.",
+      "Finally, we built an app. Heet will show the results."
+    ],
+    "4": [
+      "Thanks, Rupak. mAP is the standard detection score: it rewards finding damage and boxing it accurately.",
+      "yolov8s had the higher validation score, so it is our selected model. On test it reaches mAP at 0.5 of 0.435, and at confidence 0.25 it finds 1,309 of the 2,989 labeled boxes, a recall of 0.438. So it finds less than half of the damage.",
+      "The chart breaks this down by class. Both models do best on longitudinal and alligator cracks; potholes are clearly the hardest, at 0.108.",
+      "Both models were still improving at epoch 30. Without augmentation, yolov8n overfit and dropped from 0.182 to 0.119 on validation, though that run stopped early."
+    ],
+    "5": [
+      "Where does it fail? The confusion matrix shows the model rarely mixes up damage types. Its main problem is the last column: damage it misses completely.",
+      "The tiles count false alarms: 378 on background and 377 boxes that are not tight enough.",
+      "Recall is 0.22 for small boxes but 0.60 for large ones, and 0.19 for Norway against 0.67 for the United States.",
+      "On the right: a correct detection, and tiny Norway cracks it missed. Devansh will show the demo."
+    ],
+    "6": [
+      "Thanks, Heet. This is our app, running locally with yolov8s.",
+      "We upload a test image, and it draws a box around each damaged area with its type and confidence.",
+      "Here is a pothole it finds, and here is a Norway road where it misses most of the small cracks, which matches what Heet showed.",
+      "The severity level is only a rule based on box size and type. We have no severity labels, so it is unvalidated, and our video tracker was not tested on real footage."
+    ],
+    "7": [
+      "To sum up the limitations: we trained one run per model, we used our own test split, our block split is only a proxy for sequences, and the model still misses more than half of the damage at our threshold.",
+      "Takeaways: fine-tuned YOLOv8 is a useful start, but small, dark and low-contrast damage is hardest.",
+      "Next, we would train longer, use several seeds and higher resolution, and audit the labels. Thank you, we're happy to take questions."
+    ]
+  }
+}

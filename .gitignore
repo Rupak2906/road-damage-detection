@@ -1,0 +1,12 @@
+# data, weights and run outputs stay out of git
+RDD2022*/
+*.zip
+*.pt
+experiment/
+runs/
+prepared/
+site/road_damage_code.zip
+.venv/
+.venv-slides/
+__pycache__/
+.DS_Store

@@ -1,0 +1,274 @@
+{
+  "smoke_test": false,
+  "split": "val",
+  "images": 2104,
+  "gt_boxes": 2788,
+  "fixed_threshold": {
+    "confidence_threshold": 0.25,
+    "matching_iou": 0.5,
+    "micro": {
+      "tp": 745,
+      "fp": 706,
+      "fn": 2043,
+      "precision": 0.5134390075809786,
+      "recall": 0.26721664275466284,
+      "f1": 0.35149799481009675
+    },
+    "per_class": [
+      {
+        "class": "D00",
+        "tp": 390,
+        "fp": 424,
+        "fn": 917,
+        "precision": 0.47911547911547914,
+        "recall": 0.29839326702371843,
+        "f1": 0.36775106082036774
+      },
+      {
+        "class": "D10",
+        "tp": 104,
+        "fp": 64,
+        "fn": 468,
+        "precision": 0.6190476190476191,
+        "recall": 0.18181818181818182,
+        "f1": 0.2810810810810811
+      },
+      {
+        "class": "D20",
+        "tp": 195,
+        "fp": 145,
+        "fn": 356,
+        "precision": 0.5735294117647058,
+        "recall": 0.35390199637023595,
+        "f1": 0.4377104377104377
+      },
+      {
+        "class": "D40",
+        "tp": 56,
+        "fp": 73,
+        "fn": 302,
+        "precision": 0.43410852713178294,
+        "recall": 0.1564245810055866,
+        "f1": 0.2299794661190965
+      }
+    ],
+    "note": "Fixed-threshold counts; not AP or mAP."
+  },
+  "confidence_sweep": [
+    {
+      "confidence": 0.05,
+      "tp": 1299,
+      "fp": 3485,
+      "fn": 1489,
+      "precision": 0.2715301003344482,
+      "recall": 0.46592539454806314,
+      "f1": 0.34310618066561016
+    },
+    {
+      "confidence": 0.1,
+      "tp": 1105,
+      "fp": 1901,
+      "fn": 1683,
+      "precision": 0.3675981370592149,
+      "recall": 0.39634146341463417,
+      "f1": 0.381429064549534
+    },
+    {
+      "confidence": 0.15,
+      "tp": 943,
+      "fp": 1278,
+      "fn": 1845,
+      "precision": 0.4245835209365151,
+      "recall": 0.3382352941176471,
+      "f1": 0.3765222599321222
+    },
+    {
+      "confidence": 0.2,
+      "tp": 836,
+      "fp": 917,
+      "fn": 1952,
+      "precision": 0.4768967484312607,
+      "recall": 0.2998565279770445,
+      "f1": 0.3682008368200837
+    },
+    {
+      "confidence": 0.25,
+      "tp": 745,
+      "fp": 706,
+      "fn": 2043,
+      "precision": 0.5134390075809786,
+      "recall": 0.26721664275466284,
+      "f1": 0.35149799481009675
+    },
+    {
+      "confidence": 0.3,
+      "tp": 658,
+      "fp": 535,
+      "fn": 2130,
+      "precision": 0.5515507124895223,
+      "recall": 0.23601147776183645,
+      "f1": 0.3305702084903291
+    },
+    {
+      "confidence": 0.4,
+      "tp": 505,
+      "fp": 317,
+      "fn": 2283,
+      "precision": 0.6143552311435523,
+      "recall": 0.18113342898134863,
+      "f1": 0.27977839335180055
+    },
+    {
+      "confidence": 0.5,
+      "tp": 375,
+      "fp": 188,
+      "fn": 2413,
+      "precision": 0.6660746003552398,
+      "recall": 0.13450502152080343,
+      "f1": 0.22381378692927484
+    },
+    {
+      "confidence": 0.6,
+      "tp": 256,
+      "fp": 107,
+      "fn": 2532,
+      "precision": 0.7052341597796143,
+      "recall": 0.09182209469153516,
+      "f1": 0.16248809901618533
+    },
+    {
+      "confidence": 0.7,
+      "tp": 155,
+      "fp": 51,
+      "fn": 2633,
+      "precision": 0.7524271844660194,
+      "recall": 0.05559540889526542,
+      "f1": 0.10354041416165664
+    }
+  ],
+  "false_positive_causes": {
+    "background": 347,
+    "localization": 298,
+    "wrong_class": 54,
+    "duplicate": 7
+  },
+  "confusion_rows_gt_cols_pred_then_missed": {
+    "classes": [
+      "D00",
+      "D10",
+      "D20",
+      "D40",
+      "missed"
+    ],
+    "matrix": [
+      [
+        390,
+        4,
+        3,
+        1,
+        909
+      ],
+      [
+        9,
+        104,
+        0,
+        0,
+        459
+      ],
+      [
+        15,
+        0,
+        195,
+        5,
+        336
+      ],
+      [
+        1,
+        0,
+        1,
+        56,
+        300
+      ]
+    ]
+  },
+  "recall_by_size": {
+    "small": {
+      "recall": 0.08038147138964577,
+      "gt": 734
+    },
+    "medium": {
+      "recall": 0.2807443365695793,
+      "gt": 1236
+    },
+    "large": {
+      "recall": 0.41442542787286063,
+      "gt": 818
+    }
+  },
+  "severity_exploratory": {
+    "moderate": 734,
+    "low": 292,
+    "high": 425
+  },
+  "data_audit": {
+    "synthetic": false,
+    "seed": 42,
+    "coordinate_origin": "zero",
+    "clip_tolerance_px": 2.0,
+    "input_images": 14026,
+    "accepted_images": 14025,
+    "rejected_images": [
+      {
+        "id": "United_States_003917",
+        "reason": "Duplicate image content: United_States_001623"
+      }
+    ],
+    "split_counts": {
+      "train": 9810,
+      "test": 2111,
+      "val": 2104
+    },
+    "class_counts": {
+      "D00": 9619,
+      "D40": 2274,
+      "D10": 4068,
+      "D20": 3166
+    },
+    "ignored_labels": {
+      "D01": 65,
+      "D11": 21,
+      "D44": 1478,
+      "D43": 221,
+      "D50": 964,
+      "D0w0": 1
+    },
+    "empty_splits": []
+  },
+  "ultralytics": {
+    "split": "val",
+    "smoke": false,
+    "precision": 0.36219060066614883,
+    "recall": 0.3233038444020507,
+    "map50": 0.28035706222559187,
+    "map50_95": 0.11894803301530725,
+    "per_class": {
+      "longitudinal_crack": {
+        "map50": 0.2788965397931064,
+        "map50_95": 0.13093796118779155
+      },
+      "transverse_crack": {
+        "map50": 0.2907682878854667,
+        "map50_95": 0.11455147233919374
+      },
+      "alligator_crack": {
+        "map50": 0.36862314833186344,
+        "map50_95": 0.15903560577754275
+      },
+      "pothole": {
+        "map50": 0.1831402728919308,
+        "map50_95": 0.07126709275670096
+      }
+    },
+    "note": "Ultralytics validation metrics (conf=0.001); separate from the fixed-threshold pipeline.py evaluator."
+  }
+}

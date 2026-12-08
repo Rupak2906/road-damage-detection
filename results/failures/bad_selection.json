@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "image_id": "Norway_004127",
+      "kind": "miss",
+      "box": [
+        582.66,
+        1115.04,
+        606.57,
+        1123.81
+      ],
+      "class_id": 0,
+      "category": "tiny crack",
+      "note": "Very small labeled crack (about 24 by 9 px at original size, 0.003% of the image area); not detected."
+    }
+  ]
+}

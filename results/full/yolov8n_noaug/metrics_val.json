@@ -1,0 +1,27 @@
+{
+  "split": "val",
+  "smoke": false,
+  "precision": 0.36219060066614883,
+  "recall": 0.3233038444020507,
+  "map50": 0.28035706222559187,
+  "map50_95": 0.11894803301530725,
+  "per_class": {
+    "longitudinal_crack": {
+      "map50": 0.2788965397931064,
+      "map50_95": 0.13093796118779155
+    },
+    "transverse_crack": {
+      "map50": 0.2907682878854667,
+      "map50_95": 0.11455147233919374
+    },
+    "alligator_crack": {
+      "map50": 0.36862314833186344,
+      "map50_95": 0.15903560577754275
+    },
+    "pothole": {
+      "map50": 0.1831402728919308,
+      "map50_95": 0.07126709275670096
+    }
+  },
+  "note": "Ultralytics validation metrics (conf=0.001); separate from the fixed-threshold pipeline.py evaluator."
+}

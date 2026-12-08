@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "image_id": "United_States_002570",
+      "kind": "correct_detection",
+      "box": [
+        353.0,
+        414.1,
+        552.49,
+        637.61
+      ],
+      "class_id": 0,
+      "confidence": 0.96103,
+      "category": "most confident",
+      "note": "Selected by rule: highest-confidence prediction in the test split that matches a labeled box of the same class at IoU 0.5."
+    }
+  ]
+}
